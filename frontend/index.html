@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Galaxy 🌌</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+</head>
+<body>
+    <!-- Starry Background -->
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <h1 class="title">Finance Galaxy</h1>
+        <p class="subtitle">Your finances orbiting in harmony</p>
+        
+        <div class="balance-display">
+            <div class="balance-label">Current Balance</div>
+            <div class="balance-amount" id="balanceAmount">₹0.00</div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="neon-button salary-btn" onclick="openSalaryModal()">
+                <span>💰 Add Salary</span>
+            </button>
+            <button class="neon-button expense-btn" onclick="openExpenseModal()">
+                <span>💸 Add Expense</span>
+            </button>
+        </div>
+
+        <div class="scroll-indicator">
+            <p>Scroll down to explore your galaxy</p>
+            <span class="arrow">↓</span>
+        </div>
+    </div>
+
+    <!-- Galaxy View -->
+    <div class="galaxy-section" id="galaxySection">
+        <h2 class="section-title">Your Financial Universe</h2>
+        <div class="galaxy-container" id="galaxyContainer">
+            <div class="sun" id="sun">
+                <div class="sun-glow"></div>
+                <div class="sun-core"></div>
+            </div>
+            <!-- Planets will be dynamically added here -->
+        </div>
+    </div>
+
+    <!-- Expense Detail Panel -->
+    <div class="expense-panel" id="expensePanel">
+        <div class="panel-header">
+            <h3 id="panelTitle">Expenses</h3>
+            <button class="close-btn" onclick="closeExpensePanel()">×</button>
+        </div>
+        <div class="panel-content" id="panelContent">
+            <!-- Expense list will be populated here -->
+        </div>
+    </div>
+
+    <!-- Add Salary Modal -->
+    <div class="modal" id="salaryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💰 Add Salary</h2>
+                <button class="close-btn" onclick="closeSalaryModal()">×</button>
+            </div>
+            <form id="salaryForm">
+                <div class="form-group">
+                    <label for="salaryAmount">Amount</label>
+                    <input type="number" id="salaryAmount" step="0.01" min="0.01" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Salary</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal" id="expenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💸 Add Expense</h2>
+                <button class="close-btn" onclick="closeExpenseModal()">×</button>
+            </div>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label for="expenseName">Expense Name</label>
+                    <input type="text" id="expenseName" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseAmount">Amount</label>
+                    <input type="number" id="expenseAmount" step="0.01" min="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="expenseCategory">Category</label>
+                    <select id="expenseCategory" required>
+                        <option value="">Select a category...</option>
+                        <option value="new">➕ Create New Category</option>
+                    </select>
+                </div>
+                <div class="form-group" id="newCategoryGroup" style="display: none;">
+                    <label for="newCategoryName">New Category Name</label>
+                    <input type="text" id="newCategoryName">
+                    <label for="newCategoryColor">Color</label>
+                    <input type="color" id="newCategoryColor" value="#FF6B6B">
+                </div>
+                <button type="submit" class="submit-btn">Add Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
